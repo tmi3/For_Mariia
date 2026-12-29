@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Mariia, before 2027</title>
+<meta name="claude:search" content="An animated New Year greeting for Mariia from a friend. Tap a gift, hold a heart, open three wishes, watch a countdown to 2027 and heart fireworks. Red theme.">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@500;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3d0510;--card:#6b0d1f;--ink:#fff2f2;--sun:#ff3b52;--sea:#ffb3bd;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,#8a0f28,var(--bg) 70%) fixed var(--bg);color:var(--ink);font:500 18px/1.9 Tajawal,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;position:relative;max-width:460px;margin:auto}
+section.on{display:flex}
+h1,h2{font-family:Marhey,cursive;line-height:1.6}
+h1{font-size:2rem}h2{font-size:1.4rem}
+button{font:700 1.05rem Marhey,cursive;cursor:pointer;border:0;border-radius:99px;padding:12px 30px;background:var(--sun);color:#fff;box-shadow:0 0 22px #ff3b5288}
+@keyframes beat{0%,30%,60%,100%{transform:scale(1)}15%,45%{transform:scale(1.08)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes glow{50%{text-shadow:0 0 30px #ff3b52,0 0 60px #ff3b52}}
+section.on>*{animation:rise .9s both}
+section.on>:nth-child(2){animation-delay:.5s}section.on>:nth-child(3){animation-delay:1.3s}section.on>:nth-child(4){animation-delay:2.1s}section.on>:nth-child(5){animation-delay:2.9s}
+section.on>button[data-next]:not(#star){animation:rise .9s 2.9s both,beat 1.6s 4s infinite}
+section.on>h1,section.on>h2{animation:rise .9s both,glow 2.4s 1s infinite}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+section.on>#star{background:none;box-shadow:none;color:var(--sun);font-size:9rem;padding:0;line-height:1;text-shadow:0 0 40px #ff3b52;animation:beat 1.3s infinite}
+@media (prefers-reduced-motion:reduce){section.on>*,section.on>#star,section.on>button[data-next]{animation:none!important}}
+#moon{width:170px;height:170px;border-radius:50%;padding:0;background:conic-gradient(var(--sun) calc(var(--p,0)*1%),var(--card) 0);display:grid;place-items:center;font-size:5rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.wish{width:100%;background:var(--card);color:var(--ink);border-radius:18px;border:1px dashed var(--sea);font:500 1.05rem/1.8 Tajawal,sans-serif;padding:16px}
+.time{display:flex;gap:10px;direction:ltr}
+.time div{background:var(--card);border-radius:14px;padding:10px 0;width:72px;font-size:.85rem;color:var(--sea)}
+.time b{display:block;font:700 1.7rem Marhey,cursive;color:var(--ink)}
+.year{font-size:5rem;color:var(--sun)}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<section class="on">
+ <h1>Mariia, you’ve got a surprise 🎁</h1>
+ <button id="star" data-next aria-label="Open your surprise">🎁</button>
+ <p>Tap it before the year runs out ⏳</p>
+</section>
+<section>
+ <h2>Dear Mariia 🌷</h2>
+ <p>Before everyone floods your phone, I wanted to get here first 🏃💨</p>
+ <p>Thank you for the laughs, the random talks, and for making ordinary days feel lighter ☕✨</p>
+ <p>A friend like you is rare, and I know how lucky I am 🍀</p>
+ <button data-next>Keep going 👉</button>
+</section>
+<section>
+ <h2>Hold the heart 🤝</h2>
+ <button id="moon" aria-label="Press and hold">❤️</button>
+ <p id="hint">Don’t let go until the circle is full</p>
+</section>
+<section>
+ <h2>Three wishes for you 🌠</h2>
+ <button class="wish" data-w="May 2027 give you big reasons to smile and tiny ones every single day 😄">Wish one 🌸</button>
+ <button class="wish" data-w="May every door you’ve been knocking on finally open 🚪🔑">Wish two 🚀</button>
+ <button class="wish" data-w="And may we get many more silly memories together 📸🍕">Wish three 🫶</button>
+ <button data-next>One last thing 🎉</button>
+</section>
+<section>
+ <h2>Almost there… 🕛</h2>
+ <div class="time"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div></div>
+ <button data-next>Celebrate now 🥳</button>
+</section>
+<section id="end">
+ <h1 class="year">2027</h1>
+ <h2>Happy New Year, Mariia! 🎆</h2>
+ <p>Stay exactly as wonderful as you are. Cheers to us 🥂❤️</p>
+ <button id="again">Play it again 🔁</button>
+</section>
+<script>
+const S=[...document.querySelectorAll('section')];let i=0,party=false;
+function go(n){S[i].classList.remove('on');i=n;S[i].classList.add('on');party=i===S.length-1;scrollTo(0,0)}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>go(i+1));
+again.onclick=()=>go(0);
+document.querySelectorAll('.wish').forEach(b=>b.onclick=()=>b.textContent=b.dataset.w);
+let p=0,t;
+function hold(e){e.preventDefault();clearInterval(t);t=setInterval(()=>{moon.style.setProperty('--p',++p);if(p>=100){stop();hint.textContent='You did it! 💖';setTimeout(()=>{if(i===2)go(3);p=0;moon.style.setProperty('--p',0);hint.textContent='Don’t let go until the circle is full'},900)}},25)}
+function stop(){clearInterval(t);if(p<100){p=0;moon.style.setProperty('--p',0)}}
+moon.onpointerdown=hold;moon.onpointerup=moon.onpointerleave=moon.onpointercancel=stop;
+moon.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hold(e)};moon.onkeyup=stop;moon.oncontextmenu=e=>e.preventDefault();
+const goal=new Date(2027,0,1);let done=false;
+function tick(){let x=Math.max(0,goal-Date.now())/1000|0;d.textContent=x/86400|0;h.textContent=(x/3600|0)%24;m.textContent=(x/60|0)%60;s.textContent=x%60;if(!x&&i===4&&!done){done=true;go(5)}}
+tick();setInterval(tick,1000);
+const c=sky.getContext('2d');let W,H,F=[];
+function size(){W=sky.width=innerWidth;H=sky.height=innerHeight}size();onresize=size;
+const stars=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*6]);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(T){c.clearRect(0,0,W,H);
+ for(const [x,y,q] of stars){c.globalAlpha=calm?.4:.25+.25*Math.sin(T/700+q);c.fillStyle='#ffb3bd';c.font=(10+q*3)+'px serif';c.fillText('♥',x*W+(calm?0:Math.sin(T/900+q)*14),calm?y*H:((y*H-T*(.015+q*.006))%H+H)%H)}
+ if(party&&!calm&&Math.random()<.05){const x=Math.random()*W,y=Math.random()*H*.6,col=['#ff3b52','#ffb3bd','#ffd36b'][Math.random()*3|0];for(let k=0;k<40;k++){const a=k/40*6.28,v=1+Math.random()*2.5;F.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}}
+ F=F.filter(f=>f.l>0);
+ for(const f of F){f.x+=f.vx;f.y+=f.vy;f.vy+=.03;f.l-=.014;c.globalAlpha=Math.max(0,f.l);c.fillStyle=f.col;c.font='13px serif';c.fillText('♥',f.x,f.y)}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+addEventListener('pointerdown',e=>{if(!calm)for(let k=0;k<10;k++)F.push({x:e.clientX,y:e.clientY,vx:Math.random()*4-2,vy:-Math.random()*3,l:.8,col:'#ff6b7d'})});
+</script>
+</body>
+</html>

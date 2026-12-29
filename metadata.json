@@ -1,0 +1,6 @@
+{
+  "name": "For Mariia, before 2027",
+  "description": "An animated New Year greeting for Mariia with a surprise gift, hold-to-fill heart, three wishes, live countdown to 2027, and heart fireworks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
