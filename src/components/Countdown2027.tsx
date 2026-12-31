@@ -61,12 +61,15 @@ export function Countdown2027({ isActive, onReachedZero }: Countdown2027Props) {
       dir="ltr"
       aria-label="Countdown to 2027"
     >
-      {units.map((unit) => (
+      {units.map((unit, idx) => (
         <div
           key={unit.label}
-          className="w-[74px] sm:w-[82px] rounded-2xl bg-[#6b0d1f] px-2 py-3 text-center shadow-[0_6px_24px_rgba(0,0,0,0.2)] border border-[#ffb3bd]/15"
+          className={`countdown-card countdown-card-${idx} w-[74px] sm:w-[82px] rounded-2xl bg-[#6b0d1f] px-2 py-3 text-center shadow-[0_6px_24px_rgba(0,0,0,0.22)] border border-[#ffb3bd]/20`}
         >
-          <b className="font-display block text-[1.85rem] leading-tight text-[#fff2f2] tabular-nums">
+          <b
+            key={`${unit.label}-${unit.value}`}
+            className="digit-tick font-display block text-[1.85rem] leading-tight text-[#fff2f2] tabular-nums"
+          >
             {unit.value}
           </b>
           <span className="mt-0.5 block text-[0.82rem] text-[#ffb3bd]">

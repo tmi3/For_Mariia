@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
+import { emitBurstFromElement } from '../utils/burst';
 
 interface HoldHeartButtonProps {
   isActive: boolean;
@@ -15,8 +16,10 @@ export function HoldHeartButton({ isActive, onComplete }: HoldHeartButtonProps) 
   const [isHolding, setIsHolding] = useState(false);
   const [isDone, setIsDone] = useState(false);
 
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
+  const lastSparkRef = useRef<number>(0);
   const completeTimerRef = useRef<number | null>(null);
   const completedRef = useRef(false);
 
@@ -60,21 +63,28 @@ export function HoldHeartButton({ isActive, onComplete }: HoldHeartButtonProps) 
 
     setIsHolding(true);
     startTimeRef.current = performance.now();
+    lastSparkRef.current = 0;
 
     const step = (now: number) => {
       const elapsed = now - startTimeRef.current;
       const pct = Math.min(100, (elapsed / HOLD_DURATION_MS) * 100);
       setProgress(pct);
 
+      if (pct > 10 && now - lastSparkRef.current > 140) {
+        lastSparkRef.current = now;
+        emitBurstFromElement(buttonRef.current, 'spark');
+      }
+
       if (pct >= 100) {
         stopAnimation();
         completedRef.current = true;
         setIsHolding(false);
         setIsDone(true);
+        emitBurstFromElement(buttonRef.current, 'heartComplete');
 
         completeTimerRef.current = window.setTimeout(() => {
           onComplete();
-        }, 900);
+        }, 1050);
         return;
       }
 
@@ -119,58 +129,72 @@ export function HoldHeartButton({ isActive, onComplete }: HoldHeartButtonProps) 
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <button
-        type="button"
-        aria-label="Press and hold the heart until the circle is full"
-        aria-pressed={isHolding || isDone}
-        onPointerDown={handlePointerDown}
-        onPointerUp={stopHold}
-        onPointerLeave={stopHold}
-        onPointerCancel={stopHold}
-        onKeyDown={handleKeyDown}
-        onKeyUp={handleKeyUp}
-        onBlur={stopHold}
-        onContextMenu={handleContextMenu}
-        className={`relative grid h-[176px] w-[176px] place-items-center rounded-full bg-[#6b0d1f] touch-none select-none cursor-pointer transition-transform duration-150 ${
-          isHolding ? 'scale-95' : isDone ? 'scale-105' : 'hover:scale-[1.03]'
-        } shadow-[0_0_28px_rgba(255,59,82,0.5)]`}
-      >
-        <svg
-          className="absolute inset-0 h-full w-full -rotate-90 pointer-events-none"
-          viewBox="0 0 176 176"
-          aria-hidden="true"
-        >
-          <circle
-            cx="88"
-            cy="88"
-            r={CIRCLE_RADIUS}
-            fill="none"
-            stroke="rgba(255, 179, 189, 0.22)"
-            strokeWidth="14"
-          />
-          <circle
-            cx="88"
-            cy="88"
-            r={CIRCLE_RADIUS}
-            fill="none"
-            stroke="#ff3b52"
-            strokeWidth="14"
-            strokeLinecap="round"
-            strokeDasharray={CIRCLE_CIRCUMFERENCE}
-            strokeDashoffset={dashOffset}
-          />
-        </svg>
-        <span
-          className={`relative z-10 text-7xl leading-none transition-transform duration-150 ${
-            isHolding ? 'scale-110' : isDone ? 'scale-115' : ''
-          }`}
-          aria-hidden="true"
-        >
-          {isDone ? '💖' : '❤️'}
-        </span>
-      </button>
+      <div className="relative grid h-[176px] w-[176px] place-items-center">
+        {(isHolding || isDone) && (
+          <>
+            <span className="heart-ripple" aria-hidden="true" />
+            <span className="heart-ripple heart-ripple-delay" aria-hidden="true" />
+          </>
+        )}
 
-      <p className="text-lg font-medium text-[#fff2f2]" aria-live="polite">
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-label="Press and hold the heart until the circle is full"
+          aria-pressed={isHolding || isDone}
+          onPointerDown={handlePointerDown}
+          onPointerUp={stopHold}
+          onPointerLeave={stopHold}
+          onPointerCancel={stopHold}
+          onKeyDown={handleKeyDown}
+          onKeyUp={handleKeyUp}
+          onBlur={stopHold}
+          onContextMenu={handleContextMenu}
+          className={`relative z-10 grid h-[176px] w-[176px] place-items-center rounded-full bg-[#6b0d1f] touch-none select-none cursor-pointer transition-transform duration-150 ${
+            isHolding ? 'scale-95' : isDone ? 'scale-105' : 'hover:scale-[1.04]'
+          } shadow-[0_0_30px_rgba(255,59,82,0.52)]`}
+        >
+          <svg
+            className="absolute inset-0 h-full w-full -rotate-90 pointer-events-none"
+            viewBox="0 0 176 176"
+            aria-hidden="true"
+          >
+            <circle
+              cx="88"
+              cy="88"
+              r={CIRCLE_RADIUS}
+              fill="none"
+              stroke="rgba(255, 179, 189, 0.22)"
+              strokeWidth="14"
+            />
+            <circle
+              cx="88"
+              cy="88"
+              r={CIRCLE_RADIUS}
+              fill="none"
+              stroke={isDone ? '#ffd36b' : '#ff3b52'}
+              strokeWidth="14"
+              strokeLinecap="round"
+              strokeDasharray={CIRCLE_CIRCUMFERENCE}
+              strokeDashoffset={dashOffset}
+            />
+          </svg>
+          <span
+            className={`relative z-10 text-7xl leading-none transition-transform duration-150 ${
+              isHolding ? 'heart-holding' : isDone ? 'heart-celebrate' : ''
+            }`}
+            aria-hidden="true"
+          >
+            {isDone ? '💖' : '❤️'}
+          </span>
+        </button>
+      </div>
+
+      <p
+        key={isDone ? 'done' : isHolding ? 'holding' : 'idle'}
+        className="status-pop text-lg font-medium text-[#fff2f2]"
+        aria-live="polite"
+      >
         {isDone
           ? 'You did it! 💖'
           : isHolding

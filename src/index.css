@@ -42,6 +42,43 @@
   font-family: 'Marhey', cursive;
 }
 
+/* Soft breathing velvet aura behind content */
+.ambient-aura {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 59, 82, 0.24), transparent 42%),
+    radial-gradient(circle at 76% 68%, rgba(255, 211, 107, 0.14), transparent 44%),
+    radial-gradient(circle at 52% 48%, rgba(255, 179, 189, 0.14), transparent 52%);
+  animation: auraDrift 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.ambient-aura-party {
+  background:
+    radial-gradient(circle at 24% 28%, rgba(255, 59, 82, 0.34), transparent 44%),
+    radial-gradient(circle at 78% 30%, rgba(255, 211, 107, 0.24), transparent 44%),
+    radial-gradient(circle at 50% 72%, rgba(255, 179, 189, 0.22), transparent 50%);
+  animation-duration: 7s;
+}
+
+@keyframes auraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.02);
+    opacity: 0.8;
+  }
+}
+
 @keyframes beat {
   0%,
   30%,
@@ -51,18 +88,99 @@
   }
   15%,
   45% {
-    transform: scale(1.08);
+    transform: scale(1.09);
+  }
+}
+
+@keyframes giftWiggle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateY(-10px) rotate(-5deg) scale(1.05);
+  }
+  30% {
+    transform: translateY(-14px) rotate(5deg) scale(1.08);
+  }
+  45% {
+    transform: translateY(-6px) rotate(-3deg) scale(1.03);
+  }
+  60% {
+    transform: translateY(-10px) rotate(2deg) scale(1.05);
+  }
+  75% {
+    transform: translateY(-2px) rotate(0deg) scale(1.01);
+  }
+}
+
+@keyframes haloPulse {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes heartTremble {
+  0%,
+  100% {
+    transform: scale(1.08) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.16) rotate(-4deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.18) rotate(4deg);
+  }
+}
+
+@keyframes heartCelebrate {
+  0% {
+    transform: scale(0.9);
+  }
+  35% {
+    transform: scale(1.32) rotate(-6deg);
+  }
+  65% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    transform: scale(1.18) rotate(0deg);
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.92);
+    transform: translateY(30px) scale(0.92);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
@@ -72,61 +190,304 @@
     text-shadow: 0 0 12px rgba(255, 59, 82, 0.35);
   }
   50% {
-    text-shadow: 0 0 28px rgba(255, 59, 82, 0.9), 0 0 56px rgba(255, 59, 82, 0.6);
+    text-shadow: 0 0 28px rgba(255, 59, 82, 0.9), 0 0 58px rgba(255, 59, 82, 0.58);
+  }
+}
+
+@keyframes yearShimmer {
+  0% {
+    background-position: 0% 50%;
+    transform: scale(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: scale(1.04);
+  }
+  100% {
+    background-position: 0% 50%;
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+@keyframes wishFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
   }
 }
 
 @keyframes wishReveal {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.96) translateY(6px);
+    transform: perspective(600px) rotateX(-28deg) scale(0.92);
   }
-  to {
+  65% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: perspective(600px) rotateX(6deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(600px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes digitTick {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.86);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes textPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes noteFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
   }
 }
 
 .scene-stage > * {
-  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .scene-stage > :nth-child(2) {
-  animation-delay: 0.4s;
+  animation-delay: 0.28s;
 }
 
 .scene-stage > :nth-child(3) {
-  animation-delay: 1.1s;
+  animation-delay: 0.72s;
 }
 
 .scene-stage > :nth-child(4) {
-  animation-delay: 1.8s;
+  animation-delay: 1.18s;
 }
 
 .scene-stage > :nth-child(5) {
-  animation-delay: 2.5s;
+  animation-delay: 1.62s;
 }
 
 .scene-title {
-  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both, glow 2.4s 0.9s ease-in-out infinite;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+    glow 2.4s 0.9s ease-in-out infinite;
   text-wrap: balance;
 }
 
+.note-line {
+  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both,
+    noteFloat 5s ease-in-out infinite;
+}
+
+.scene-gift-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.scene-gift-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 179, 189, 0.45);
+  box-shadow: 0 0 36px rgba(255, 59, 82, 0.38);
+  animation: haloPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.scene-gift-halo-delay {
+  animation-delay: 1.2s;
+}
+
 .scene-gift {
-  animation: beat 1.3s ease-in-out infinite;
-  text-shadow: 0 0 40px rgba(255, 59, 82, 0.95);
+  animation: giftWiggle 2.6s ease-in-out infinite;
+  text-shadow: 0 0 42px rgba(255, 59, 82, 0.95);
+  will-change: transform;
+}
+
+.scene-gift:hover {
+  animation: beat 0.7s ease-in-out infinite;
+}
+
+.heart-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 59, 82, 0.65);
+  pointer-events: none;
+  animation: rippleExpand 1.1s ease-out infinite;
+}
+
+.heart-ripple-delay {
+  border-color: rgba(255, 211, 107, 0.55);
+  animation-delay: 0.55s;
+}
+
+.heart-holding {
+  animation: heartTremble 0.42s ease-in-out infinite;
+}
+
+.heart-celebrate {
+  animation: heartCelebrate 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .scene-cta {
-  animation: rise 0.85s 2.5s cubic-bezier(0.16, 1, 0.3, 1) both,
-    beat 1.6s 3.6s ease-in-out infinite;
+  animation: rise 0.8s 1.75s cubic-bezier(0.16, 1, 0.3, 1) both,
+    beat 1.8s 2.8s ease-in-out infinite;
+}
+
+.wish-card-closed {
+  position: relative;
+  overflow: hidden;
+  animation: wishFloat 4.2s ease-in-out infinite;
+}
+
+.wish-card-closed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 211, 107, 0.16),
+    rgba(255, 242, 242, 0.2),
+    transparent
+  );
+  animation: sheenSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wish-card-1 {
+  animation-delay: 0s;
+}
+
+.wish-card-2 {
+  animation-delay: 0.7s;
+}
+
+.wish-card-3 {
+  animation-delay: 1.4s;
+}
+
+.wish-card-2::after {
+  animation-delay: 1.1s;
+}
+
+.wish-card-3::after {
+  animation-delay: 2.2s;
 }
 
 .wish-revealed {
-  animation: wishReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: wishReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.countdown-card {
+  animation: cardFloat 3.6s ease-in-out infinite;
+}
+
+.countdown-card-1 {
+  animation-delay: 0.25s;
+}
+
+.countdown-card-2 {
+  animation-delay: 0.5s;
+}
+
+.countdown-card-3 {
+  animation-delay: 0.75s;
+}
+
+.digit-tick {
+  animation: digitTick 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.year-hero {
+  background: linear-gradient(120deg, #ff3b52 0%, #ffb3bd 35%, #ffd36b 55%, #ff3b52 85%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(255, 59, 82, 0.55));
+  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both,
+    yearShimmer 4s ease-in-out infinite;
+}
+
+.sparkle-accent {
+  animation: sparkleTwinkle 2.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle-accent-delay {
+  animation-delay: 0.8s;
+}
+
+.sparkle-accent-slow {
+  animation-duration: 2.8s;
+  animation-delay: 1.3s;
+}
+
+.status-pop {
+  animation: textPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .cta-button {
+  position: relative;
+  overflow: hidden;
   font-family: 'Marhey', cursive;
   font-weight: 700;
   background-color: var(--sun);
@@ -137,22 +498,51 @@
     background-color 150ms ease;
 }
 
+.cta-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: sheenSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .cta-button:hover {
   background-color: #ff4f64;
-  box-shadow: 0 0 30px rgba(255, 59, 82, 0.8);
-  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 0 32px rgba(255, 59, 82, 0.85);
+  transform: translateY(-2px) scale(1.03);
 }
 
 .cta-button:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ambient-aura,
   .scene-stage > *,
   .scene-title,
+  .note-line,
   .scene-gift,
+  .scene-gift-halo,
+  .heart-ripple,
+  .heart-holding,
+  .heart-celebrate,
   .scene-cta,
-  .wish-revealed {
+  .wish-card-closed,
+  .wish-card-closed::after,
+  .wish-revealed,
+  .countdown-card,
+  .digit-tick,
+  .year-hero,
+  .sparkle-accent,
+  .status-pop,
+  .cta-button::after {
     animation: none !important;
+  }
+
+  .year-hero {
+    color: var(--sun);
+    background: none;
   }
 }
